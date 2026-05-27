@@ -1,10 +1,133 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h1>Home Page</h1>
-<ul>
-    <li><a href="{{ url_for('bp_medicos.index') }}">Médicos</a></li>
-    <li><a href="{{ url_for('bp_pacientes.index') }}">Pacientes</a></li>
-    <li><a href="{{ url_for('bp_citas.index') }}">Citas</a></li>
-</ul>
-{% endblock%}
+
+<div class="text-center mb-5">
+    <h1 class="fw-bold text-dark mb-2">
+        Bienvenido al Sistema MediControl
+    </h1>
+
+    <p class="text-muted">
+        Gestión de médicos, pacientes y citas médicas
+    </p>
+</div>
+
+<div class="row g-4 justify-content-center">
+
+    <!-- MÉDICOS -->
+    <div class="col-md-4">
+
+        <div class="card h-100 border-0 shadow-sm text-center p-4 bg-white"
+            style="border-radius: 12px; transition: transform 0.2s ease, box-shadow 0.2s ease;"
+            onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.1)'"
+            onmouseout="this.style.transform='none'; this.style.boxShadow='0 .125rem .25rem rgba(0,0,0,.075)'">
+
+            <div class="mb-3">
+                <span
+                    class="p-3 bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex align-items-center justify-content-center"
+                    style="width: 60px; height: 60px;">
+
+                    <i class="fa-solid fa-user-doctor fa-2x"></i>
+
+                </span>
+            </div>
+
+            <h4 class="card-title fw-semibold mb-2">
+                Médicos
+            </h4>
+
+            <p class="text-muted small mb-4">
+                Administración y registro de médicos del sistema
+            </p>
+
+            <a href="{{ url_for('bp_medicos.index') }}" class="btn btn-primary w-100 fw-medium py-2"
+                style="border-radius: 8px;">
+
+                Ingresar Módulo
+                <i class="fa-solid fa-arrow-right ms-1"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PACIENTES -->
+    <div class="col-md-4">
+
+        <div class="card h-100 border-0 shadow-sm text-center p-4 bg-white"
+            style="border-radius: 12px; transition: transform 0.2s ease, box-shadow 0.2s ease;"
+            onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.1)'"
+            onmouseout="this.style.transform='none'; this.style.boxShadow='0 .125rem .25rem rgba(0,0,0,.075)'">
+
+            <div class="mb-3">
+                <span
+                    class="p-3 bg-success bg-opacity-10 text-success rounded-circle d-inline-flex align-items-center justify-content-center"
+                    style="width: 60px; height: 60px;">
+
+                    <i class="fa-solid fa-hospital-user fa-2x"></i>
+
+                </span>
+            </div>
+
+            <h4 class="card-title fw-semibold mb-2">
+                Pacientes
+            </h4>
+
+            <p class="text-muted small mb-4">
+                Gestión y control de pacientes registrados
+            </p>
+
+            <a href="{{ url_for('bp_pacientes.index') }}" class="btn btn-success w-100 text-white fw-medium py-2"
+                style="border-radius: 8px;">
+
+                Ingresar Módulo
+                <i class="fa-solid fa-arrow-right ms-1"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- CITAS -->
+    <div class="col-md-4">
+
+        <div class="card h-100 border-0 shadow-sm text-center p-4 bg-white"
+            style="border-radius: 12px; transition: transform 0.2s ease, box-shadow 0.2s ease;"
+            onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 20px rgba(0,0,0,0.1)'"
+            onmouseout="this.style.transform='none'; this.style.boxShadow='0 .125rem .25rem rgba(0,0,0,.075)'">
+
+            <div class="mb-3">
+                <span
+                    class="p-3 bg-warning bg-opacity-10 text-warning rounded-circle d-inline-flex align-items-center justify-content-center"
+                    style="width: 60px; height: 60px;">
+
+                    <i class="fa-solid fa-calendar-check fa-2x"></i>
+
+                </span>
+            </div>
+
+            <h4 class="card-title fw-semibold mb-2">
+                Citas
+            </h4>
+
+            <p class="text-muted small mb-4">
+                Programación y administración de citas médicas
+            </p>
+
+            <a href="{{ url_for('bp_citas.index') }}" class="btn btn-warning w-100 text-dark fw-medium py-2"
+                style="border-radius: 8px;">
+
+                Ingresar Módulo
+                <i class="fa-solid fa-arrow-right ms-1"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
