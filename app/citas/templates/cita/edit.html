@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-warning text-dark">
+                <h3 class="card-title mb-0 h5">Modificar Cita</h3>
+            </div>
+
+            <div class="card-body">
+                <form action="{{ url_for('bp_citas.edit', id=cita.id_cita) }}" method="POST">
+
+                    <div class="mb-3">
+                        <label for="fecha" class="form-label">Fecha:</label>
+
+                        <input type="date" id="fecha" name="fecha" class="form-control" value="{{ cita.fecha }}"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hora" class="form-label">Hora:</label>
+
+                        <input type="time" id="hora" name="hora" class="form-control" value="{{ cita.hora }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="medico_id" class="form-label">Médico:</label>
+
+                        <select name="medico_id" id="medico_id" class="form-select" required>
+
+                            {% for item in medicos %}
+                            <option value="{{ item.id_medico }}" {% if item.id_medico==cita.id_medico %}selected{% endif
+                                %}>
+                                {{ item.nombre }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="paciente_id" class="form-label">Paciente:</label>
+
+                        <select name="paciente_id" id="paciente_id" class="form-select" required>
+
+                            {% for item in pacientes %}
+                            <option value="{{ item.id_paciente }}" {% if item.id_paciente==cita.id_paciente %}selected{%
+                                endif %}>
+                                {{ item.nombre }}
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-2">
+                        <a href="{{ url_for('bp_citas.index') }}" class="btn btn-secondary">
+                            Volver al listado
+                        </a>
+
+                        <button type="submit" class="btn btn-warning">
+                            Actualizar Cambios
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
